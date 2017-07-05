@@ -2,13 +2,13 @@ There is a help file included with the download that provides an overview of the
 
 * The [Classes Overview](Classes-Overview) describes each of the major classes and how they are used.
 * The [Examples Page](Examples) shows some C# code that demonstrates almost every function of the library.
-	* [Trigger Example Code](TriggerSamples) has specific examples around triggers.
-	* [Action Example Code](ActionSamples) has specific examples around actions.
-	* [Task Event Management Code](EventSamples) has examples around how to view and watch events related to tasks.
-	* [Security Explanations and Samples](TaskSecurity) show how to connect to remote servers and how to create tasks that run in different security contexts (system account, user account, elevated, etc.)
-	* [PowerShell Examples](PowerShell) has examples on how to use the library from PowerShell.
+  * [Trigger Example Code](TriggerSamples) has specific examples around triggers.
+  * [Action Example Code](ActionSamples) has specific examples around actions.
+  * [Task Event Management Code](EventSamples) has examples around how to view and watch events related to tasks.
+  * [Security Explanations and Samples](TaskSecurity) show how to connect to remote servers and how to create tasks that run in different security contexts (system account, user account, elevated, etc.)
+  * [PowerShell Examples](PowerShell) has examples on how to use the library from PowerShell.
 * The [Installation & Samples Page](Install) explains how to use this library in your own projects and includes a sample project.
-Below is a brief example of how to use the library from C#.
+  Below is a brief example of how to use the library from C#.
 
 ```C#
 using System;
