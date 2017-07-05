@@ -1,1 +1,1 @@
-Welcome to the TaskScheduler wiki!
+* [Documentation](Documentation)
