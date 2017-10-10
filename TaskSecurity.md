@@ -3,6 +3,7 @@ Below are some discussions and sample code related to the following tasks:
 * [Creating tasks that run as a system account](#Creating-tasks-that-run-as-a-system-account)
 * [Creating tasks that run as a different user](#Creating-tasks-that-run-as-a-different-user)
 * [Running tasks with Administrator rights that ignore UAC warnings](#Running-tasks-with-Administrator-rights-that-ignore-UAC-warnings)
+* [Prompting for a password](#Prompting-for-a-password)
 ## Connecting to a remote server or local server with different credentials
 Connecting to both a local and a remote server to manage tasks is done through the **`TaskService`** constructor.
 ```C#
@@ -65,4 +66,21 @@ TaskDefinition td = ts.NewTask();
 td.Principal.RunLevel = TaskRunLevel.Highest;
 // Set trigger and action and other properties...
 ts.RootFolder.RegisterTaskDefinition("Test", td);
+```
+## Prompting for a password
+At times when interacting with a user or allowing the user to edit a task, the task may require capture of a password for assignment to the `TaskDefinition.Principal` class. This is done automatically when using TaskEditDialog and setting the `RegisterTaskOnAccept` property to `true`. However, if you need to do this programatically, you can use the **`CredentialsDialog`** class as follows:
+```C#
+// taskDefinition is a TaskDefinition instance that has been initialized
+var userName = taskDefinition.Principal.ToString();
+string pwd = null;
+if (taskDefinition.Principal.RequiresPassword())
+{
+   var dlg = new CredentialsDialog("Task name", "Please provide a password", userName) { ValidatePassword = true };
+   if (dlg.ShowDialog(owner) != DialogResult.OK || dlg.Password == null)
+   {
+      throw new System.Security.Authentication.AuthenticationException("Password must be provided.");
+   }
+   pwd = dlg.Password;
+}
+TaskService.RootFolder.RegisterTaskDefinition(taskName, taskDefinition, TaskCreation.CreateOrUpdate, userName, pwd, taskDefinition.Principal.LogonType);
 ```
