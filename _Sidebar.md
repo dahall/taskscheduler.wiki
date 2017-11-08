@@ -6,4 +6,5 @@
     * [Task Events Examples](EventSamples)
     * [Connection and Security Examples](TaskSecurity)
     * [PowerShell Examples](PowerShell)
+    * [Snapshots and Multi-Threading](Snapshots-and-Multi-threading)
   * [Installation Help & Sample Project](Install)
