@@ -1,4 +1,3 @@
-# Snapshots and Multi-threading
 ## Snapshots
 **_[This feature is only available with the .NET 4.5.2 build.]_**
 
