@@ -45,6 +45,21 @@ if (myTask.Definition.Triggers.Count > 0 && myTask.Definition.Triggers[0](0) is 
 // you will need to register using the TaskFolder.RegisterTaskDefinition method.
 myTask.RegisterChanges();
 ```
+## Showing the Editor for a Trigger
+```C#
+// Show the dialog and have it return a new instance of a DailyTrigger
+var dlg = new TriggerEditDialog(null, false, AvailableTriggers.Daily);
+if (dlg.ShowDialog() == DialogResult.Cancel) return;
+// The new instance is in the Trigger property, which can be cast to the derived trigger type
+var newTrigger = (DailyTrigger)dlg.Trigger;
+
+// Create a dialog allowing the user to select from multiple trigger types
+var dlg = new TriggerEditDialog(null, false, AvailableTriggers.Daily | AvailableTriggers.Weekly | AvailableTriggers.Login);
+
+// Create a dialog that allows the user to edit a single trigger
+var trigger = new MonthlyTrigger(1, MonthsOfTheYear.AllMonths);
+var dlg = new TriggerEditDialog(trigger, false, AvailableTriggers.Monthly);
+```
 ## Triggers that work on all Windows OS variants (V1 & V2)
 ### BootTrigger
 A `BootTrigger` will fire when the system starts. It can only be delayed. All triggers that support a delay implement the `ITriggerDelay` interface.
