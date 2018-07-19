@@ -30,8 +30,10 @@ $td.Triggers.Add($wt)
 $td.Actions.Add("notepad.exe", "c:\\test.log")
 
 # Register the task in the root folder of the local machine
-$ts.RootFolder.RegisterTaskDefinition("Test", $td)
+# Notice the use of the [NullString]::Value to give a truly 'null' value. Otherwise PS converts to "".
+$ts.RootFolder.RegisterTaskDefinition("Test", $td, [TaskCreation]::CreateOrUpdate,
+   $td.Principal.ToString(), [NullString]::Value, [TaskLogonType]::S4U, [NullString]::Value)
 
-# Delete task to cleanup test
+# Delete task to cleanup test - DON'T DO THIS IF YOU WANT TO KEEP THE TASK
 $ts.RootFolder.DeleteTask("Test")
 ```
