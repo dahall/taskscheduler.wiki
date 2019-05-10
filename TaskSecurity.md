@@ -4,6 +4,11 @@ Below are some discussions and sample code related to the following tasks:
 * [Creating tasks that run as a different user](#Creating-tasks-that-run-as-a-different-user)
 * [Running tasks with Administrator rights that ignore UAC warnings](#Running-tasks-with-Administrator-rights-that-ignore-UAC-warnings)
 * [Prompting for a password](#Prompting-for-a-password)
+
+If you really want to understand the full security picture, or the information below is not helping resolve your issue, here are the links to the Microsoft documentation:
+* [Security Contexts for Tasks](https://docs.microsoft.com/en-us/windows/desktop/taskschd/security-contexts-for-running-tasks)
+* [Task Security Hardening](https://docs.microsoft.com/en-us/windows/desktop/taskschd/task-security-hardening)
+
 ## Connecting to a remote server or local server with different credentials
 Connecting to both a local and a remote server to manage tasks is done through the **`TaskService`** constructor.
 ```C#
