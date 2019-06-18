@@ -29,6 +29,10 @@ public TaskService(
    bool forceV1 = false
 )
 ```
+**Important Note**
+
+_If you just need an instance to the local computer under the current user's credentials, then you do NOT need to create a `TaskService` instance. Use instead the static property `TaskService.Instance` whose value you should NEVER dispose._
+
 In calling the constructor, there are some settings to note:
 * Either do not use the last boolean parameter (as in the example below) or set the value to 'false' to make sure that the newest version of the library is used.
 * Do not put backslashes in front of the server name.
