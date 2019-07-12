@@ -387,6 +387,11 @@ TaskService.Instance.Execute("notepad.exe").OnStateChange(TaskSessionStateChange
 TaskService.Instance.Execute("notepad.exe").AtLogonOf("AMERICAS\\dahall").AsTask("Test");
 
 TaskService.Instance.Execute("notepad.exe").AtTaskRegistration().AsTask("Test");
+
+// ** New syntax with Version 2.8.13 **
+TaskService.Instance.Execute("notepad").OnIdle().When.ExecutingAtMost(TimeSpan.FromHours(8)).OnlyIfIdle().AsTask("Test");
+
+TaskService.Instance.Execute("notepad").OnIdle().AsTask("Test", TaskCreation.Create, "dahall@github.com", null, TaskLogonType.S4U);
 ```
 
 ## Task history example
