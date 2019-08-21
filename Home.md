@@ -8,6 +8,7 @@ There is a help file included with the download that provides an overview of the
   * [Security Explanations and Samples](TaskSecurity) show how to connect to remote servers and how to create tasks that run in different security contexts (system account, user account, elevated, etc.)
   * [PowerShell Examples](PowerShell) has examples on how to use the library from PowerShell.
 * The [Installation & Samples Page](Install) explains how to use this library in your own projects and includes a sample project.
+* [System Requirements and Remote Troubleshooting](SystemRequirements) provides a list of requirements for using and connecting to systems with the Task Scheduler library.
   Below is a brief example of how to use the library from C#.
 
 ```C#
