@@ -27,3 +27,24 @@
   * If you are using a 3rd-party firewall, you will need to work with that ISV or your IT department to enable access to the above two items.
   * The "Remote Registry" service must be running in order for the Task Scheduler V1 to connect to this computer. This is also the case if specifying `forceV1=true` when connecting from a V2 system in the `TaskService` constructor.
     * In Service Manager on the remote system, you may need to set this service to start automatically.
+
+**Windows 10**
+
+User @erniealega contributed this list of inbound firewall rules that must be enabled in order for remote connections to work:
+
+* Remote Event Log Management (NP-In)
+* Remote Event Log Management (RPC)
+* Remote Event Log Management (RPC-EPMAP)
+* Windows Management Instrumentation (ASync-In)
+* Windows Management Instrumentation (DCOM-In)
+* Windows Management Instrumentation (WMI-In)
+* Network Discovery (NB-Name-In)
+* File and Printer Sharing (NB-Name-In)
+* Remote Service Management (NP-In)
+* Remote Service Management (RPC)
+* Remote Service Management (RPC-EPMAP)
+* Performance Logs and Alerts (DCOM-In)
+* Performance Logs and Alerts (Tcp-In)
+* Remote Scheduled Tasks Management (RPC)
+* Remote Scheduled Tasks Management (RPC-EMAP)
+
